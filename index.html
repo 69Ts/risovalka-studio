@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Рисовалка с кистью, резинкой, текстом, фигурами, стрелками, форматами и экспортом PNG."
+    />
+    <title>Рисовалка Studio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <svg class="icon-sprite" aria-hidden="true" focusable="false">
+      <symbol id="icon-brush" viewBox="0 0 24 24">
+        <path d="M16.5 3.5 20.5 7.5 9.8 18.2c-1.7 1.7-4.4 1.7-6.1 0l-.9-.9.9-.9c1.7-1.7 1.7-4.4 0-6.1L16.5 3.5Z" />
+        <path d="M14.5 5.5 18.5 9.5" />
+      </symbol>
+      <symbol id="icon-eraser" viewBox="0 0 24 24">
+        <path d="m7 21-5-5L13.5 4.5a3.5 3.5 0 0 1 5 0l1 1a3.5 3.5 0 0 1 0 5L9 21H7Z" />
+        <path d="M11 17 6.5 12.5" />
+        <path d="M14 21h8" />
+      </symbol>
+      <symbol id="icon-text" viewBox="0 0 24 24">
+        <path d="M4 6V4h16v2" />
+        <path d="M12 4v16" />
+        <path d="M8 20h8" />
+      </symbol>
+      <symbol id="icon-arrow" viewBox="0 0 24 24">
+        <path d="M4 18 18 4" />
+        <path d="M9 4h9v9" />
+      </symbol>
+      <symbol id="icon-ruler" viewBox="0 0 24 24">
+        <path d="m3 17 14-14 4 4L7 21 3 17Z" />
+        <path d="m7 13 2 2" />
+        <path d="m10 10 2 2" />
+        <path d="m13 7 2 2" />
+      </symbol>
+      <symbol id="icon-shape" viewBox="0 0 24 24">
+        <path d="M5 5h9v9H5z" />
+        <path d="M14 10h5v9h-9v-5" />
+      </symbol>
+      <symbol id="icon-undo" viewBox="0 0 24 24">
+        <path d="M9 14 4 9l5-5" />
+        <path d="M4 9h10a6 6 0 0 1 0 12h-2" />
+      </symbol>
+      <symbol id="icon-redo" viewBox="0 0 24 24">
+        <path d="m15 14 5-5-5-5" />
+        <path d="M20 9H10a6 6 0 0 0 0 12h2" />
+      </symbol>
+      <symbol id="icon-download" viewBox="0 0 24 24">
+        <path d="M12 3v12" />
+        <path d="m7 10 5 5 5-5" />
+        <path d="M5 21h14" />
+      </symbol>
+      <symbol id="icon-trash" viewBox="0 0 24 24">
+        <path d="M4 7h16" />
+        <path d="M10 11v6" />
+        <path d="M14 11v6" />
+        <path d="M6 7l1 14h10l1-14" />
+        <path d="M9 7V4h6v3" />
+      </symbol>
+      <symbol id="icon-grid" viewBox="0 0 24 24">
+        <path d="M4 4h16v16H4z" />
+        <path d="M4 10h16" />
+        <path d="M4 16h16" />
+        <path d="M10 4v16" />
+        <path d="M16 4v16" />
+      </symbol>
+      <symbol id="icon-square" viewBox="0 0 24 24">
+        <path d="M5 5h14v14H5z" />
+      </symbol>
+      <symbol id="icon-circle" viewBox="0 0 24 24">
+        <path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z" />
+      </symbol>
+      <symbol id="icon-triangle" viewBox="0 0 24 24">
+        <path d="M12 4 21 20H3L12 4Z" />
+      </symbol>
+      <symbol id="icon-star" viewBox="0 0 24 24">
+        <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z" />
+      </symbol>
+      <symbol id="icon-heart" viewBox="0 0 24 24">
+        <path d="M12 21S4 15.8 4 9.7A4.7 4.7 0 0 1 12 6a4.7 4.7 0 0 1 8 3.7C20 15.8 12 21 12 21Z" />
+      </symbol>
+      <symbol id="icon-bubble" viewBox="0 0 24 24">
+        <path d="M5 5h14v10H9l-4 4V5Z" />
+      </symbol>
+      <symbol id="icon-diamond" viewBox="0 0 24 24">
+        <path d="m12 3 9 9-9 9-9-9 9-9Z" />
+      </symbol>
+    </svg>
+
+    <div class="app">
+      <header class="topbar">
+        <div class="brand" aria-label="Рисовалка Studio">
+          <span class="brand-mark"></span>
+          <span class="brand-text">
+            <strong>Рисовалка</strong>
+            <small>studio</small>
+          </span>
+        </div>
+
+        <div class="top-actions" aria-label="Быстрые действия">
+          <button class="icon-button" id="undoBtn" type="button" title="Отменить" aria-label="Отменить">
+            <svg><use href="#icon-undo"></use></svg>
+          </button>
+          <button class="icon-button" id="redoBtn" type="button" title="Повторить" aria-label="Повторить">
+            <svg><use href="#icon-redo"></use></svg>
+          </button>
+          <button class="icon-button danger" id="clearBtn" type="button" title="Очистить" aria-label="Очистить">
+            <svg><use href="#icon-trash"></use></svg>
+          </button>
+          <button class="save-button" id="saveBtn" type="button">
+            <svg><use href="#icon-download"></use></svg>
+            <span>PNG</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <nav class="tool-rail" aria-label="Инструменты">
+          <button class="tool-button is-active" data-tool="brush" type="button" title="Кисть" aria-label="Кисть">
+            <svg><use href="#icon-brush"></use></svg>
+          </button>
+          <button class="tool-button" data-tool="eraser" type="button" title="Резинка" aria-label="Резинка">
+            <svg><use href="#icon-eraser"></use></svg>
+          </button>
+          <button class="tool-button" data-tool="text" type="button" title="Текст" aria-label="Текст">
+            <svg><use href="#icon-text"></use></svg>
+          </button>
+          <button class="tool-button" data-tool="arrow" type="button" title="Стрелка-полоса" aria-label="Стрелка-полоса">
+            <svg><use href="#icon-arrow"></use></svg>
+          </button>
+          <button class="tool-button" data-tool="ruler" type="button" title="Линейка" aria-label="Линейка">
+            <svg><use href="#icon-ruler"></use></svg>
+          </button>
+          <button class="tool-button" data-tool="shape" type="button" title="Фигура" aria-label="Фигура">
+            <svg><use href="#icon-shape"></use></svg>
+          </button>
+        </nav>
+
+        <section class="stage-area" aria-label="Холст">
+          <div class="stage-head">
+            <span class="format-badge" id="formatBadge">A4</span>
+            <span class="status-line" id="statusLine">Кисть · 12 px</span>
+          </div>
+
+          <div class="canvas-shell" id="canvasShell">
+            <div class="canvas-frame" id="canvasFrame">
+              <canvas id="drawingCanvas" width="1240" height="1754"></canvas>
+              <canvas id="overlayCanvas" width="1240" height="1754"></canvas>
+
+              <div class="text-editor" id="textEditor" hidden>
+                <textarea id="textInput" rows="3" spellcheck="true" placeholder="Текст"></textarea>
+                <div class="text-editor-actions">
+                  <button id="cancelTextBtn" type="button">Отмена</button>
+                  <button id="applyTextBtn" type="button">Готово</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="inspector" aria-label="Настройки">
+          <section class="panel">
+            <h2>Цвет</h2>
+            <div class="swatch-grid" id="colorSwatches">
+              <button class="swatch is-active" style="--swatch: #181818" data-color="#181818" type="button" aria-label="Черный"></button>
+              <button class="swatch" style="--swatch: #ff4f3f" data-color="#ff4f3f" type="button" aria-label="Коралловый"></button>
+              <button class="swatch" style="--swatch: #126bff" data-color="#126bff" type="button" aria-label="Синий"></button>
+              <button class="swatch" style="--swatch: #00a889" data-color="#00a889" type="button" aria-label="Зеленый"></button>
+              <button class="swatch" style="--swatch: #ffb703" data-color="#ffb703" type="button" aria-label="Желтый"></button>
+              <button class="swatch" style="--swatch: #8e44ff" data-color="#8e44ff" type="button" aria-label="Фиолетовый"></button>
+              <button class="swatch" style="--swatch: #ffffff" data-color="#ffffff" type="button" aria-label="Белый"></button>
+              <label class="color-picker" title="Свой цвет">
+                <input id="colorPicker" type="color" value="#181818" aria-label="Свой цвет" />
+              </label>
+            </div>
+
+            <label class="range-row" for="sizeRange">
+              <span>Толщина</span>
+              <input id="sizeRange" type="range" min="2" max="90" value="12" />
+              <output id="sizeOutput">12</output>
+            </label>
+          </section>
+
+          <section class="panel">
+            <h2>Фигуры</h2>
+            <div class="shape-grid" id="shapeGrid">
+              <button class="shape-button is-active" data-shape="rect" type="button" title="Квадрат" aria-label="Квадрат">
+                <svg><use href="#icon-square"></use></svg>
+              </button>
+              <button class="shape-button" data-shape="ellipse" type="button" title="Круг" aria-label="Круг">
+                <svg><use href="#icon-circle"></use></svg>
+              </button>
+              <button class="shape-button" data-shape="triangle" type="button" title="Треугольник" aria-label="Треугольник">
+                <svg><use href="#icon-triangle"></use></svg>
+              </button>
+              <button class="shape-button" data-shape="diamond" type="button" title="Ромб" aria-label="Ромб">
+                <svg><use href="#icon-diamond"></use></svg>
+              </button>
+              <button class="shape-button" data-shape="star" type="button" title="Звезда" aria-label="Звезда">
+                <svg><use href="#icon-star"></use></svg>
+              </button>
+              <button class="shape-button" data-shape="heart" type="button" title="Сердце" aria-label="Сердце">
+                <svg><use href="#icon-heart"></use></svg>
+              </button>
+              <button class="shape-button" data-shape="bubble" type="button" title="Облако текста" aria-label="Облако текста">
+                <svg><use href="#icon-bubble"></use></svg>
+              </button>
+            </div>
+
+            <label class="toggle-row" for="fillShape">
+              <span>Заливка</span>
+              <input id="fillShape" type="checkbox" />
+            </label>
+          </section>
+
+          <section class="panel">
+            <h2>Фон</h2>
+            <div class="background-grid" id="backgroundGrid">
+              <button class="background-chip is-active bg-white" data-bg="white" type="button" aria-label="Белый фон"></button>
+              <button class="background-chip bg-grid" data-bg="grid" type="button" aria-label="Сетка"></button>
+              <button class="background-chip bg-dots" data-bg="dots" type="button" aria-label="Точки"></button>
+              <button class="background-chip bg-paper" data-bg="paper" type="button" aria-label="Бумага"></button>
+              <button class="background-chip bg-night" data-bg="night" type="button" aria-label="Темный фон"></button>
+              <button class="background-chip bg-gradient" data-bg="gradient" type="button" aria-label="Градиент"></button>
+              <button class="background-chip bg-transparent" data-bg="transparent" type="button" aria-label="Прозрачный фон"></button>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h2>Формат</h2>
+            <label class="select-row" for="formatSelect">
+              <select id="formatSelect">
+                <option value="a4">A4 · 1240 x 1754</option>
+                <option value="a4wide">A4 альбом · 1754 x 1240</option>
+                <option value="square">Квадрат · 1400 x 1400</option>
+                <option value="story">Story · 1080 x 1920</option>
+                <option value="wide">16:9 · 1600 x 900</option>
+                <option value="telegram">Telegram · 1280 x 720</option>
+              </select>
+            </label>
+
+            <label class="toggle-row" for="rulerToggle">
+              <span>Разметка</span>
+              <input id="rulerToggle" type="checkbox" checked />
+            </label>
+
+            <label class="range-row" for="textSizeRange">
+              <span>Текст</span>
+              <input id="textSizeRange" type="range" min="18" max="160" value="56" />
+              <output id="textSizeOutput">56</output>
+            </label>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <noscript>Для рисования нужен включенный JavaScript.</noscript>
+    <script src="app.js" type="module"></script>
+  </body>
+</html>

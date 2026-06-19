@@ -1,0 +1,11 @@
+{
+  "name": "risovalka-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node -e \"const fs=require('fs');const path=require('path');fs.rmSync('dist',{recursive:true,force:true});fs.mkdirSync('dist',{recursive:true});for(const f of ['index.html','styles.css','app.js'])fs.copyFileSync(f,path.join('dist',f));console.log('Static app built into dist/');\"",
+    "dev": "python -m http.server 4173",
+    "start": "python -m http.server 4173"
+  }
+}
